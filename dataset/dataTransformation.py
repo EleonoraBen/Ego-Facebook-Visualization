@@ -5,9 +5,10 @@ import os
 
 # dichiarazione variabili dei file di input e output
 EGO_NODE_ID = '0'
-ego_circles = 'ego_circles'
-ego_edges = 'ego_edges'
-output_file = 'egoNetwork.js'
+directory = os.path.dirname(os.path.abspath(__file__))
+ego_circles = os.path.join(directory, 'ego_circles')
+ego_edges = os.path.join(directory, 'ego_edges')
+output_file = os.path.join(directory, 'egoNetwork.js')
 
 def transformationData():
     nodes = {} # dizionario dei nodi
