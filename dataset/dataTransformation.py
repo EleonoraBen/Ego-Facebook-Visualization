@@ -8,7 +8,7 @@ EGO_NODE_ID = '0'
 directory = os.path.dirname(os.path.abspath(__file__))
 ego_circles = os.path.join(directory, 'ego_circles')
 ego_edges = os.path.join(directory, 'ego_edges')
-output_file = os.path.join(directory, 'egoNetwork.js')
+output_file = os.path.join(directory, 'egoNetwork.json')
 
 def transformationData():
     nodes = {} # dizionario dei nodi
