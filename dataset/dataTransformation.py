@@ -48,15 +48,15 @@ def transformationData():
                     "value": 1
                 })
 
-        # gestione nodi non appartenenti alle cerchie, ma collegati ad altri nodi
-        for node_id in (source, target):
-            if node_id not in nodes:
-                nodes[node_id] = {
-                    "id": node_id,
-                    "label": f"Utente {node_id}",
-                    "circle": "Nessuna cerchia",
-                    "weight": 1
-                }
+                # gestione nodi non appartenenti alle cerchie, ma collegati ad altri nodi
+                for node_id in (source, target):
+                    if node_id not in nodes:
+                        nodes[node_id] = {
+                            "id": node_id,
+                            "label": f"Utente {node_id}",
+                            "circle": "Nessuna cerchia",
+                            "weight": 1
+                        }
     else:
         print(f"ATTENZIONE: file {ego_edges} non trovato")
         return
@@ -70,7 +70,7 @@ def transformationData():
         "weight": 5 # peso visivo maggiore
     }
 
-    for node_id in nodes.keys():
+    for node_id in list(nodes.keys()):
         if node_id != EGO_NODE_ID:
             links.append({
                 "source": EGO_NODE_ID,
@@ -89,9 +89,7 @@ def transformationData():
 
     print(f"Salvataggio file {output_file}")
     with open(output_file, 'w') as file:
-        file.write("var egoNetwork = ")
         json.dump(final_data, file, indent=4)
-        file.write(";")
 
 if __name__ == "__main__":
     transformationData()
