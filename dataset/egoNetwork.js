@@ -1,6 +1,1704 @@
 var egoNetwork = {
     "nodes": [
         {
+            "id": "71",
+            "label": "Utente 71",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "215",
+            "label": "Utente 215",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "54",
+            "label": "Utente 54",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "61",
+            "label": "Utente 61",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "298",
+            "label": "Utente 298",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "229",
+            "label": "Utente 229",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "81",
+            "label": "Utente 81",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "253",
+            "label": "Utente 253",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "193",
+            "label": "Utente 193",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "97",
+            "label": "Utente 97",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "264",
+            "label": "Utente 264",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "29",
+            "label": "Utente 29",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "132",
+            "label": "Utente 132",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "110",
+            "label": "Utente 110",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "163",
+            "label": "Utente 163",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "259",
+            "label": "Utente 259",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "183",
+            "label": "Utente 183",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "334",
+            "label": "Utente 334",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "245",
+            "label": "Utente 245",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "222",
+            "label": "Utente 222",
+            "circle": "circle0",
+            "weight": 1
+        },
+        {
+            "id": "173",
+            "label": "Utente 173",
+            "circle": "circle1",
+            "weight": 1
+        },
+        {
+            "id": "155",
+            "label": "Utente 155",
+            "circle": "circle2",
+            "weight": 1
+        },
+        {
+            "id": "99",
+            "label": "Utente 99",
+            "circle": "circle2",
+            "weight": 1
+        },
+        {
+            "id": "327",
+            "label": "Utente 327",
+            "circle": "circle2",
+            "weight": 1
+        },
+        {
+            "id": "140",
+            "label": "Utente 140",
+            "circle": "circle2",
+            "weight": 1
+        },
+        {
+            "id": "116",
+            "label": "Utente 116",
+            "circle": "circle2",
+            "weight": 1
+        },
+        {
+            "id": "147",
+            "label": "Utente 147",
+            "circle": "circle2",
+            "weight": 1
+        },
+        {
+            "id": "144",
+            "label": "Utente 144",
+            "circle": "circle2",
+            "weight": 1
+        },
+        {
+            "id": "150",
+            "label": "Utente 150",
+            "circle": "circle2",
+            "weight": 1
+        },
+        {
+            "id": "270",
+            "label": "Utente 270",
+            "circle": "circle2",
+            "weight": 1
+        },
+        {
+            "id": "51",
+            "label": "Utente 51",
+            "circle": "circle3",
+            "weight": 1
+        },
+        {
+            "id": "83",
+            "label": "Utente 83",
+            "circle": "circle3",
+            "weight": 1
+        },
+        {
+            "id": "237",
+            "label": "Utente 237",
+            "circle": "circle3",
+            "weight": 1
+        },
+        {
+            "id": "125",
+            "label": "Utente 125",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "344",
+            "label": "Utente 344",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "295",
+            "label": "Utente 295",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "257",
+            "label": "Utente 257",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "55",
+            "label": "Utente 55",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "122",
+            "label": "Utente 122",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "223",
+            "label": "Utente 223",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "59",
+            "label": "Utente 59",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "268",
+            "label": "Utente 268",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "280",
+            "label": "Utente 280",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "84",
+            "label": "Utente 84",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "156",
+            "label": "Utente 156",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "258",
+            "label": "Utente 258",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "236",
+            "label": "Utente 236",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "250",
+            "label": "Utente 250",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "239",
+            "label": "Utente 239",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "69",
+            "label": "Utente 69",
+            "circle": "circle4",
+            "weight": 1
+        },
+        {
+            "id": "23",
+            "label": "Utente 23",
+            "circle": "circle5",
+            "weight": 1
+        },
+        {
+            "id": "337",
+            "label": "Utente 337",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "289",
+            "label": "Utente 289",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "93",
+            "label": "Utente 93",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "17",
+            "label": "Utente 17",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "111",
+            "label": "Utente 111",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "52",
+            "label": "Utente 52",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "137",
+            "label": "Utente 137",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "343",
+            "label": "Utente 343",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "192",
+            "label": "Utente 192",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "35",
+            "label": "Utente 35",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "326",
+            "label": "Utente 326",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "310",
+            "label": "Utente 310",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "214",
+            "label": "Utente 214",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "32",
+            "label": "Utente 32",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "115",
+            "label": "Utente 115",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "321",
+            "label": "Utente 321",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "209",
+            "label": "Utente 209",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "312",
+            "label": "Utente 312",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "41",
+            "label": "Utente 41",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "20",
+            "label": "Utente 20",
+            "circle": "circle6",
+            "weight": 1
+        },
+        {
+            "id": "225",
+            "label": "Utente 225",
+            "circle": "circle7",
+            "weight": 1
+        },
+        {
+            "id": "46",
+            "label": "Utente 46",
+            "circle": "circle7",
+            "weight": 1
+        },
+        {
+            "id": "282",
+            "label": "Utente 282",
+            "circle": "circle8",
+            "weight": 1
+        },
+        {
+            "id": "336",
+            "label": "Utente 336",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "204",
+            "label": "Utente 204",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "74",
+            "label": "Utente 74",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "206",
+            "label": "Utente 206",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "292",
+            "label": "Utente 292",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "146",
+            "label": "Utente 146",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "154",
+            "label": "Utente 154",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "164",
+            "label": "Utente 164",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "279",
+            "label": "Utente 279",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "73",
+            "label": "Utente 73",
+            "circle": "circle9",
+            "weight": 1
+        },
+        {
+            "id": "42",
+            "label": "Utente 42",
+            "circle": "circle10",
+            "weight": 1
+        },
+        {
+            "id": "14",
+            "label": "Utente 14",
+            "circle": "circle10",
+            "weight": 1
+        },
+        {
+            "id": "216",
+            "label": "Utente 216",
+            "circle": "circle10",
+            "weight": 1
+        },
+        {
+            "id": "2",
+            "label": "Utente 2",
+            "circle": "circle10",
+            "weight": 1
+        },
+        {
+            "id": "324",
+            "label": "Utente 324",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "265",
+            "label": "Utente 265",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "161",
+            "label": "Utente 161",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "76",
+            "label": "Utente 76",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "165",
+            "label": "Utente 165",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "199",
+            "label": "Utente 199",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "203",
+            "label": "Utente 203",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "13",
+            "label": "Utente 13",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "66",
+            "label": "Utente 66",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "113",
+            "label": "Utente 113",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "252",
+            "label": "Utente 252",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "313",
+            "label": "Utente 313",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "238",
+            "label": "Utente 238",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "158",
+            "label": "Utente 158",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "240",
+            "label": "Utente 240",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "331",
+            "label": "Utente 331",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "332",
+            "label": "Utente 332",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "134",
+            "label": "Utente 134",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "218",
+            "label": "Utente 218",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "118",
+            "label": "Utente 118",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "235",
+            "label": "Utente 235",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "311",
+            "label": "Utente 311",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "151",
+            "label": "Utente 151",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "308",
+            "label": "Utente 308",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "212",
+            "label": "Utente 212",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "70",
+            "label": "Utente 70",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "211",
+            "label": "Utente 211",
+            "circle": "circle11",
+            "weight": 1
+        },
+        {
+            "id": "278",
+            "label": "Utente 278",
+            "circle": "circle12",
+            "weight": 1
+        },
+        {
+            "id": "138",
+            "label": "Utente 138",
+            "circle": "circle13",
+            "weight": 1
+        },
+        {
+            "id": "131",
+            "label": "Utente 131",
+            "circle": "circle13",
+            "weight": 1
+        },
+        {
+            "id": "68",
+            "label": "Utente 68",
+            "circle": "circle13",
+            "weight": 1
+        },
+        {
+            "id": "143",
+            "label": "Utente 143",
+            "circle": "circle13",
+            "weight": 1
+        },
+        {
+            "id": "86",
+            "label": "Utente 86",
+            "circle": "circle13",
+            "weight": 1
+        },
+        {
+            "id": "175",
+            "label": "Utente 175",
+            "circle": "circle14",
+            "weight": 1
+        },
+        {
+            "id": "227",
+            "label": "Utente 227",
+            "circle": "circle14",
+            "weight": 1
+        },
+        {
+            "id": "108",
+            "label": "Utente 108",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "208",
+            "label": "Utente 208",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "251",
+            "label": "Utente 251",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "325",
+            "label": "Utente 325",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "176",
+            "label": "Utente 176",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "133",
+            "label": "Utente 133",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "276",
+            "label": "Utente 276",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "198",
+            "label": "Utente 198",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "271",
+            "label": "Utente 271",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "288",
+            "label": "Utente 288",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "316",
+            "label": "Utente 316",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "96",
+            "label": "Utente 96",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "246",
+            "label": "Utente 246",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "347",
+            "label": "Utente 347",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "121",
+            "label": "Utente 121",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "7",
+            "label": "Utente 7",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "3",
+            "label": "Utente 3",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "170",
+            "label": "Utente 170",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "323",
+            "label": "Utente 323",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "56",
+            "label": "Utente 56",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "338",
+            "label": "Utente 338",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "109",
+            "label": "Utente 109",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "141",
+            "label": "Utente 141",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "67",
+            "label": "Utente 67",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "345",
+            "label": "Utente 345",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "114",
+            "label": "Utente 114",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "50",
+            "label": "Utente 50",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "304",
+            "label": "Utente 304",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "318",
+            "label": "Utente 318",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "65",
+            "label": "Utente 65",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "15",
+            "label": "Utente 15",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "45",
+            "label": "Utente 45",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "317",
+            "label": "Utente 317",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "322",
+            "label": "Utente 322",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "26",
+            "label": "Utente 26",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "31",
+            "label": "Utente 31",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "168",
+            "label": "Utente 168",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "124",
+            "label": "Utente 124",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "285",
+            "label": "Utente 285",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "255",
+            "label": "Utente 255",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "129",
+            "label": "Utente 129",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "40",
+            "label": "Utente 40",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "172",
+            "label": "Utente 172",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "274",
+            "label": "Utente 274",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "95",
+            "label": "Utente 95",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "207",
+            "label": "Utente 207",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "128",
+            "label": "Utente 128",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "339",
+            "label": "Utente 339",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "233",
+            "label": "Utente 233",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "1",
+            "label": "Utente 1",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "294",
+            "label": "Utente 294",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "224",
+            "label": "Utente 224",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "269",
+            "label": "Utente 269",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "256",
+            "label": "Utente 256",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "60",
+            "label": "Utente 60",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "328",
+            "label": "Utente 328",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "189",
+            "label": "Utente 189",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "77",
+            "label": "Utente 77",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "196",
+            "label": "Utente 196",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "64",
+            "label": "Utente 64",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "286",
+            "label": "Utente 286",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "89",
+            "label": "Utente 89",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "22",
+            "label": "Utente 22",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "39",
+            "label": "Utente 39",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "190",
+            "label": "Utente 190",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "281",
+            "label": "Utente 281",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "117",
+            "label": "Utente 117",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "38",
+            "label": "Utente 38",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "213",
+            "label": "Utente 213",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "135",
+            "label": "Utente 135",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "197",
+            "label": "Utente 197",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "291",
+            "label": "Utente 291",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "21",
+            "label": "Utente 21",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "315",
+            "label": "Utente 315",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "261",
+            "label": "Utente 261",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "47",
+            "label": "Utente 47",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "36",
+            "label": "Utente 36",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "186",
+            "label": "Utente 186",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "169",
+            "label": "Utente 169",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "342",
+            "label": "Utente 342",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "49",
+            "label": "Utente 49",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "9",
+            "label": "Utente 9",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "16",
+            "label": "Utente 16",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "185",
+            "label": "Utente 185",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "219",
+            "label": "Utente 219",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "123",
+            "label": "Utente 123",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "72",
+            "label": "Utente 72",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "309",
+            "label": "Utente 309",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "103",
+            "label": "Utente 103",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "157",
+            "label": "Utente 157",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "277",
+            "label": "Utente 277",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "105",
+            "label": "Utente 105",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "139",
+            "label": "Utente 139",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "148",
+            "label": "Utente 148",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "248",
+            "label": "Utente 248",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "341",
+            "label": "Utente 341",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "62",
+            "label": "Utente 62",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "98",
+            "label": "Utente 98",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "63",
+            "label": "Utente 63",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "297",
+            "label": "Utente 297",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "242",
+            "label": "Utente 242",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "10",
+            "label": "Utente 10",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "152",
+            "label": "Utente 152",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "82",
+            "label": "Utente 82",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "87",
+            "label": "Utente 87",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "136",
+            "label": "Utente 136",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "200",
+            "label": "Utente 200",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "247",
+            "label": "Utente 247",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "290",
+            "label": "Utente 290",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "303",
+            "label": "Utente 303",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "319",
+            "label": "Utente 319",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "6",
+            "label": "Utente 6",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "314",
+            "label": "Utente 314",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "104",
+            "label": "Utente 104",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "127",
+            "label": "Utente 127",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "25",
+            "label": "Utente 25",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "171",
+            "label": "Utente 171",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "119",
+            "label": "Utente 119",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "79",
+            "label": "Utente 79",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "340",
+            "label": "Utente 340",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "301",
+            "label": "Utente 301",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "188",
+            "label": "Utente 188",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "142",
+            "label": "Utente 142",
+            "circle": "circle15",
+            "weight": 1
+        },
+        {
+            "id": "94",
+            "label": "Utente 94",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "330",
+            "label": "Utente 330",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "5",
+            "label": "Utente 5",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "34",
+            "label": "Utente 34",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "299",
+            "label": "Utente 299",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "254",
+            "label": "Utente 254",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "24",
+            "label": "Utente 24",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "180",
+            "label": "Utente 180",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "194",
+            "label": "Utente 194",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "101",
+            "label": "Utente 101",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "266",
+            "label": "Utente 266",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "85",
+            "label": "Utente 85",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "57",
+            "label": "Utente 57",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "37",
+            "label": "Utente 37",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "80",
+            "label": "Utente 80",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "202",
+            "label": "Utente 202",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "187",
+            "label": "Utente 187",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "249",
+            "label": "Utente 249",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "58",
+            "label": "Utente 58",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "48",
+            "label": "Utente 48",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "92",
+            "label": "Utente 92",
+            "circle": "circle16",
+            "weight": 1
+        },
+        {
+            "id": "90",
+            "label": "Utente 90",
+            "circle": "circle17",
+            "weight": 1
+        },
+        {
+            "id": "126",
+            "label": "Utente 126",
+            "circle": "circle17",
+            "weight": 1
+        },
+        {
+            "id": "179",
+            "label": "Utente 179",
+            "circle": "circle17",
+            "weight": 1
+        },
+        {
+            "id": "145",
+            "label": "Utente 145",
+            "circle": "circle17",
+            "weight": 1
+        },
+        {
+            "id": "210",
+            "label": "Utente 210",
+            "circle": "circle17",
+            "weight": 1
+        },
+        {
+            "id": "177",
+            "label": "Utente 177",
+            "circle": "circle18",
+            "weight": 1
+        },
+        {
+            "id": "33",
+            "label": "Utente 33",
+            "circle": "circle19",
+            "weight": 1
+        },
+        {
+            "id": "333",
+            "label": "Utente 333",
+            "circle": "circle19",
+            "weight": 1
+        },
+        {
+            "id": "44",
+            "label": "Utente 44",
+            "circle": "circle19",
+            "weight": 1
+        },
+        {
+            "id": "244",
+            "label": "Utente 244",
+            "circle": "circle20",
+            "weight": 1
+        },
+        {
+            "id": "262",
+            "label": "Utente 262",
+            "circle": "circle20",
+            "weight": 1
+        },
+        {
+            "id": "293",
+            "label": "Utente 293",
+            "circle": "circle20",
+            "weight": 1
+        },
+        {
+            "id": "220",
+            "label": "Utente 220",
+            "circle": "circle20",
+            "weight": 1
+        },
+        {
+            "id": "174",
+            "label": "Utente 174",
+            "circle": "circle20",
+            "weight": 1
+        },
+        {
+            "id": "12",
+            "label": "Utente 12",
+            "circle": "circle21",
+            "weight": 1
+        },
+        {
+            "id": "267",
+            "label": "Utente 267",
+            "circle": "circle22",
+            "weight": 1
+        },
+        {
             "id": "28",
             "label": "Utente 28",
             "circle": "circle23",
@@ -16,18 +1714,6 @@ var egoNetwork = {
             "id": "162",
             "label": "Utente 162",
             "circle": "circle23",
-            "weight": 1
-        },
-        {
-            "id": "291",
-            "label": "Utente 291",
-            "circle": "Nessuna cerchia",
-            "weight": 1
-        },
-        {
-            "id": "339",
-            "label": "Utente 339",
-            "circle": "Nessuna cerchia",
             "weight": 1
         },
         {
@@ -30268,6 +31954,1704 @@ var egoNetwork = {
         },
         {
             "source": "0",
+            "target": "71",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "215",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "54",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "61",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "298",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "229",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "81",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "253",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "193",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "97",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "264",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "29",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "132",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "110",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "163",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "259",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "183",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "334",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "245",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "222",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "173",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "155",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "99",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "327",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "140",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "116",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "147",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "144",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "150",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "270",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "51",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "83",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "237",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "125",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "344",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "295",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "257",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "55",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "122",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "223",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "59",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "268",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "280",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "84",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "156",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "258",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "236",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "250",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "239",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "69",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "23",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "337",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "289",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "93",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "17",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "111",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "52",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "137",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "343",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "192",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "35",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "326",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "310",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "214",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "32",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "115",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "321",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "209",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "312",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "41",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "20",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "225",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "46",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "282",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "336",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "204",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "74",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "206",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "292",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "146",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "154",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "164",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "279",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "73",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "42",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "14",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "216",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "2",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "324",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "265",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "161",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "76",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "165",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "199",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "203",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "13",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "66",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "113",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "252",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "313",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "238",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "158",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "240",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "331",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "332",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "134",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "218",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "118",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "235",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "311",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "151",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "308",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "212",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "70",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "211",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "278",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "138",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "131",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "68",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "143",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "86",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "175",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "227",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "108",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "208",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "251",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "325",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "176",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "133",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "276",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "198",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "271",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "288",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "316",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "96",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "246",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "347",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "121",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "7",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "3",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "170",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "323",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "56",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "338",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "109",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "141",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "67",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "345",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "114",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "50",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "304",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "318",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "65",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "15",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "45",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "317",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "322",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "26",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "31",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "168",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "124",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "285",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "255",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "129",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "40",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "172",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "274",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "95",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "207",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "128",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "339",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "233",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "1",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "294",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "224",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "269",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "256",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "60",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "328",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "189",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "77",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "196",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "64",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "286",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "89",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "22",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "39",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "190",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "281",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "117",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "38",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "213",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "135",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "197",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "291",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "21",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "315",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "261",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "47",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "36",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "186",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "169",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "342",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "49",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "9",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "16",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "185",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "219",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "123",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "72",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "309",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "103",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "157",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "277",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "105",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "139",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "148",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "248",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "341",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "62",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "98",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "63",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "297",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "242",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "10",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "152",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "82",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "87",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "136",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "200",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "247",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "290",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "303",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "319",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "6",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "314",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "104",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "127",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "25",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "171",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "119",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "79",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "340",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "301",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "188",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "142",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "94",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "330",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "5",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "34",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "299",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "254",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "24",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "180",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "194",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "101",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "266",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "85",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "57",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "37",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "80",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "202",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "187",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "249",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "58",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "48",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "92",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "90",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "126",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "179",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "145",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "210",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "177",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "33",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "333",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "44",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "244",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "262",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "293",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "220",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "174",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "12",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
+            "target": "267",
+            "label": "Legame con Ego",
+            "value": 2
+        },
+        {
+            "source": "0",
             "target": "28",
             "label": "Legame con Ego",
             "value": 2
@@ -30281,18 +33665,6 @@ var egoNetwork = {
         {
             "source": "0",
             "target": "162",
-            "label": "Legame con Ego",
-            "value": 2
-        },
-        {
-            "source": "0",
-            "target": "291",
-            "label": "Legame con Ego",
-            "value": 2
-        },
-        {
-            "source": "0",
-            "target": "339",
             "label": "Legame con Ego",
             "value": 2
         }

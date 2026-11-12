@@ -23,14 +23,14 @@ def transformationData():
                 circle_name = parts[0]
                 friends = parts[1:]
 
-            for friend_id in friends:
-                if friend_id not in nodes: # se il nodo non è presente nel dizionario lo inseriamo
-                    nodes[friend_id] = {
-                        "id": friend_id,
-                        "label": f"Utente {friend_id}",
-                        "circle": circle_name,
-                        "weight": 1
-                    }
+                for friend_id in friends:
+                    if friend_id not in nodes: # se il nodo non è presente nel dizionario lo inseriamo
+                        nodes[friend_id] = {
+                            "id": friend_id,
+                            "label": f"Utente {friend_id}",
+                            "circle": circle_name,
+                            "weight": 1
+                        }
     else:
         print(f"ATTENZIONE: file {ego_circles} non trovato")       
 
