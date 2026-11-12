@@ -88,7 +88,7 @@ def transformationData():
 
     print(f"Salvataggio file {output_file}")
     with open(output_file, 'w') as file:
-        file.write("egoNetwork = ")
+        file.write("var egoNetwork = ")
         json.dump(final_data, file, indent=4)
         file.write(";")
 
