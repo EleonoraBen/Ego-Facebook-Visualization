@@ -1,3 +1,6 @@
+console.log("script.js caricato!");
+
+
 const container = document.getElementById("graph-container");
 const width = container.clientWidth;
 const height = container.clientHeight;
