@@ -14,7 +14,6 @@ body {
     overflow: hidden;
 }
 
-/* Barra superiore dei controlli */
 .toolbar {
     display: flex;
     justify-content: space-between;
@@ -24,6 +23,8 @@ body {
     border-bottom: 1px solid #e2e8f0;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     z-index: 10;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .title-group {
@@ -50,7 +51,8 @@ body {
 .controls-group {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 .control-item {
@@ -62,20 +64,20 @@ body {
 
 button, select {
     padding: 6px 12px;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     background-color: #ffffff;
     color: #1e293b;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 button:hover, select:hover {
     background-color: #f1f5f9;
+    border-color: #94a3b8;
 }
 
-/* Contenitore SVG */
 #graph-container {
     flex: 1;
     width: 100%;
@@ -87,12 +89,19 @@ button:hover, select:hover {
     cursor: grabbing;
 }
 
-/* Stili elementi del grafo */
+/* Stili degli archi */
 .link {
     stroke: #94a3b8;
     stroke-linecap: round;
+    transition: stroke-opacity 0.2s ease;
 }
 
+.link-inter-cluster {
+    stroke: #64748b;
+    stroke-dasharray: 4 3;
+}
+
+/* Stili dei nodi */
 .node {
     stroke: #ffffff;
     stroke-width: 1.5px;
@@ -104,6 +113,19 @@ button:hover, select:hover {
     stroke-width: 2.5px;
 }
 
+.node-supernode {
+    stroke: #334155;
+    stroke-width: 2px;
+    stroke-dasharray: 3 2;
+}
+
+.node-supernode:hover {
+    stroke: #0f172a;
+    stroke-width: 2.5px;
+    stroke-dasharray: none;
+}
+
+/* Stili delle etichette */
 .node-label {
     font-size: 10px;
     fill: #334155;
@@ -117,18 +139,33 @@ button:hover, select:hover {
     fill: #0f172a;
 }
 
+.node-label.supernode-label {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #1e293b;
+}
+
 /* Tooltip Details-on-demand */
 .tooltip {
     position: absolute;
     pointer-events: none;
-    background-color: rgba(15, 23, 42, 0.92);
+    background-color: rgba(15, 23, 42, 0.94);
     color: #f8fafc;
-    padding: 8px 12px;
+    padding: 9px 13px;
     border-radius: 6px;
     font-size: 0.8rem;
-    line-height: 1.4;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    line-height: 1.45;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
     opacity: 0;
     transition: opacity 0.15s ease;
     z-index: 20;
+    max-width: 260px;
+}
+
+.tooltip-hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.72rem;
+    color: #93c5fd;
+    font-style: italic;
 }

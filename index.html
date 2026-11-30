@@ -19,6 +19,12 @@
             <span id="network-stats" class="stats-badge">Caricamento dati...</span>
         </div>
 
+        <!-- Controlli Aggregazione Cluster -->
+        <div class="control-item">
+            <button id="expand-all" title="Espandi tutte le cerchie">Espandi tutto</button>
+            <button id="collapse-all" title="Comprimi tutte le cerchie in supernodi">Comprimi tutto</button>
+        </div>
+
         <div class="controls-group">
             <!--ZOOMING-->
             <div class="control-item">
@@ -31,7 +37,7 @@
             <div class="control-item">
                 <label for="label-mode">Id nodi:</label>
                 <select id="label-mode">
-                    <option value="ego" selected>Mostra utente Ego</option>
+                    <option value="default" selected>Mostra utente Ego e Supernodi</option>
                     <option value="all">Mostra tutto</option>
                     <option value="none">Nascondi tutto</option>
                 </select>
