@@ -10,7 +10,7 @@ const svg = d3.select("#graph-container")
 
 const g = svg.append("g");
 
-// Configurazione Zoom & Pan (disabilitiamo lo zoom su doppio click per usarlo nella compressione cluster)
+// Configurazione Zoom & Pan
 const zoom = d3.zoom()
     .scaleExtent([0.2, 5])
     .on("zoom", (event) => {
@@ -29,9 +29,17 @@ d3.select("#zoom-reset").on("click", () => {
     svg.transition().duration(400).call(zoom.transform, d3.zoomIdentity);
 });
 
+// Gestione apertura/chiusura legenda a tendina
+d3.select("#legend-toggle").on("click", () => {
+    const panel = d3.select("#legend-panel");
+    const isCollapsed = panel.classed("collapsed");
+    panel.classed("collapsed", !isCollapsed);
+    d3.select("#legend-arrow").text(isCollapsed ? "▾" : "▸");
+});
+
 const tooltip = d3.select("#tooltip");
 
-// Layer ordinati per mantenere sempre i nodi sopra gli archi e le etichette in primo piano
+// Layer ordinati
 const linksLayer = g.append("g").attr("class", "links-layer");
 const nodesLayer = g.append("g").attr("class", "nodes-layer");
 const labelsLayer = g.append("g").attr("class", "labels-layer");
@@ -42,7 +50,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
     // Indicizzazione dei nodi grezzi e raggruppamento per cerchia
     const nodeById = new Map();
-    const circlesMap = new Map(); // circleName -> array di nodi
+    const circlesMap = new Map();
     let egoRawNode = null;
 
     rawNodes.forEach(n => {
@@ -57,16 +65,16 @@ d3.json("dataset/egoNetwork.json").then(data => {
         }
     });
 
-    // Ordina le cerchie nominali per numero di membri decrescente (escludendo "Nessuna cerchia")
+    // Ordina le cerchie nominali per numero di membri decrescente
     const namedCircles = Array.from(circlesMap.keys())
         .filter(c => c !== "Nessuna cerchia")
         .sort((a, b) => circlesMap.get(b).length - circlesMap.get(a).length);
 
-    // Top 12 cerchie principali (avranno 12 colori univoci) e cerchie minori
+    // Top 12 cerchie principali e cerchie minori
     const top12Circles = namedCircles.slice(0, 12);
+    const minorCircles = namedCircles.slice(12);
     const top12Set = new Set(top12Circles);
 
-    // Lista completa ordinata per la visualizzazione (Top 12 -> Minori -> Nessuna cerchia)
     const allCircleNames = [
         ...namedCircles,
         ...(circlesMap.has("Nessuna cerchia") ? ["Nessuna cerchia"] : [])
@@ -74,13 +82,10 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
     const maxCircleSize = d3.max(allCircleNames, c => circlesMap.get(c).length) || 1;
 
-    // Set delle cerchie attualmente espanse (inizialmente vuoto: tutte compresse in supernodi)
     const expandedCircles = new Set();
-
-    // Cache delle posizioni (x, y) per transizioni fluide durante espansione/compressione
     const positionCache = new Map();
 
-    // Palette personalizzata a 12 tinte distinguibili (9 cromatiche di Berlin & Kay + 3 tinte complementari morbide)
+    // Palette a 12 tinte univoche
     const customTop12Colors = [
         "#e05263", // 1. Rosso
         "#3b82f6", // 2. Blu
@@ -98,16 +103,15 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
     const circleScale = d3.scaleOrdinal(customTop12Colors).domain(top12Circles);
 
-    // Scala radice quadrata per rendere l'AREA del supernodo proporzionale al numero di membri
     const supernodeRadiusScale = d3.scaleSqrt()
         .domain([1, maxCircleSize])
         .range([13, 38]);
 
     function getNodeColor(d) {
-        if (d.circle === "EGO") return "#0f172a";              // Nero/Antracite profondo per il fulcro Ego
-        if (d.circle === "Nessuna cerchia") return "#475569"; // Grigio scuro per utenti senza cerchia
-        if (top12Set.has(d.circle)) return circleScale(d.circle); // 12 tinte univoche per le cerchie principali
-        return "#cbd5e1";                                       // Grigio chiaro uniforme per le cerchie minori
+        if (d.circle === "EGO") return "#0f172a";
+        if (d.circle === "Nessuna cerchia") return "#475569";
+        if (top12Set.has(d.circle)) return circleScale(d.circle);
+        return "#cbd5e1";
     }
 
     function getNodeRadius(d) {
@@ -116,12 +120,102 @@ d3.json("dataset/egoNetwork.json").then(data => {
         return 6;
     }
 
-    // Costruisce dinamicamente i nodi e gli archi visibili in base a `expandedCircles`
+    // Costruzione della legenda laterale a tendina
+    function renderLegend() {
+        const legendContent = d3.select("#legend-content");
+        legendContent.html("");
+
+        function addSectionTitle(text) {
+            legendContent.append("div")
+                .attr("class", "legend-section-title")
+                .text(text);
+        }
+
+        function addLegendRow(labelText, colorHex, countText, circleKey) {
+            const item = legendContent.append("div")
+                .attr("class", "legend-item")
+                .attr("title", circleKey === "EGO"
+                    ? "Fulcro della rete sociale"
+                    : `Passa il mouse per evidenziare • Clicca per espandere/comprimere "${labelText}"`);
+
+            const left = item.append("div").attr("class", "legend-item-left");
+            left.append("span")
+                .attr("class", "legend-swatch")
+                .style("background-color", colorHex);
+            left.append("span")
+                .attr("class", "legend-label")
+                .text(labelText);
+
+            if (countText !== null) {
+                item.append("span")
+                    .attr("class", "legend-count")
+                    .text(countText);
+            }
+
+            // Evidenziazione sul grafo al passaggio del mouse sulla legenda
+            item.on("mouseover", () => {
+                nodesLayer.selectAll("circle")
+                    .style("opacity", d => d.circle === circleKey ? 1 : 0.15);
+                labelsLayer.selectAll("text")
+                    .style("opacity", d => d.circle === circleKey ? 1 : 0.15);
+                linksLayer.selectAll("line")
+                    .style("stroke-opacity", 0.06);
+            })
+            .on("mouseout", () => {
+                resetHighlight();
+            });
+
+            // Click su una cerchia della legenda -> espande o comprime direttamente il cluster
+            if (circleKey !== "EGO") {
+                item.on("click", () => {
+                    if (expandedCircles.has(circleKey)) {
+                        expandedCircles.delete(circleKey);
+                    } else {
+                        expandedCircles.add(circleKey);
+                    }
+                    updateGraph();
+                });
+            }
+        }
+
+        // 1. Fulcro e Non Classificati
+        addSectionTitle("Ruoli Strutturali");
+        addLegendRow(egoRawNode.label, "#0f172a", null, "EGO");
+        if (circlesMap.has("Nessuna cerchia")) {
+            addLegendRow("Nessuna cerchia", "#475569", `(${circlesMap.get("Nessuna cerchia").length})`, "Nessuna cerchia");
+        }
+
+        // 2. Top 12 Cerchie Principali (colori univoci)
+        addSectionTitle(`Top ${top12Circles.length} Cerchie Principali`);
+        top12Circles.forEach(c => {
+            addLegendRow(c, circleScale(c), `(${circlesMap.get(c).length})`, c);
+        });
+
+        // 3. Cerchie Minori (grigio chiaro uniforme)
+        if (minorCircles.length > 0) {
+            addSectionTitle(`Cerchie Minori (${minorCircles.length})`);
+            minorCircles.forEach(c => {
+                addLegendRow(c, "#cbd5e1", `(${circlesMap.get(c).length})`, c);
+            });
+        }
+    }
+
+    function resetHighlight() {
+        nodesLayer.selectAll("circle").style("opacity", 1);
+        labelsLayer.selectAll("text").style("opacity", 1);
+        linksLayer.selectAll("line").style("stroke-opacity", d => {
+            if (d.isClusterLink) return 0.5;
+            if (d.value === 2) return 0.16;
+            if (d.isInterCluster) return 0.35;
+            return 0.45;
+        });
+    }
+
+    // Costruisce dinamicamente i nodi e gli archi visibili
     function buildVisibleGraph() {
         const visibleNodes = [];
         const visibleLinks = [];
 
-        // 1. Nodo Ego sempre presente
         const egoPos = positionCache.get(egoRawNode.id) || { x: width / 2, y: height / 2 };
         visibleNodes.push({
             ...egoRawNode,
@@ -130,16 +224,13 @@ d3.json("dataset/egoNetwork.json").then(data => {
             y: egoPos.y
         });
 
-        // 2. Nodi delle cerchie (Supernodi o singoli Alters)
         allCircleNames.forEach((circleName, idx) => {
             const members = circlesMap.get(circleName);
             const clusterId = `cluster_${circleName}`;
 
             if (!expandedCircles.has(circleName)) {
-                // Cerchia compressa -> crea Supernodo
                 let initPos = positionCache.get(clusterId);
                 if (!initPos) {
-                    // Se era appena stata compressa, calcola il baricentro dei suoi membri
                     const memberPositions = members
                         .map(m => positionCache.get(m.id))
                         .filter(Boolean);
@@ -149,7 +240,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
                             y: d3.mean(memberPositions, p => p.y)
                         };
                     } else {
-                        // Disposizione iniziale a raggiera attorno all'Ego
                         const angle = (2 * Math.PI * idx) / allCircleNames.length;
                         initPos = {
                             x: width / 2 + 180 * Math.cos(angle),
@@ -168,7 +258,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
                     y: initPos.y
                 });
 
-                // Collegamento diretto tra EGO e il Supernodo
                 visibleLinks.push({
                     source: egoRawNode.id,
                     target: clusterId,
@@ -177,13 +266,11 @@ d3.json("dataset/egoNetwork.json").then(data => {
                     bundleCount: members.length
                 });
             } else {
-                // Cerchia espansa -> inserisci i singoli nodi membri
                 const parentPos = positionCache.get(clusterId) || { x: width / 2, y: height / 2 };
 
                 members.forEach((m, mIdx) => {
                     let mPos = positionCache.get(m.id);
                     if (!mPos) {
-                        // Apertura radiale attorno alla posizione del supernodo
                         const angle = (2 * Math.PI * mIdx) / members.length;
                         mPos = {
                             x: parentPos.x + 25 * Math.cos(angle),
@@ -200,7 +287,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
             }
         });
 
-        // Funzione che mappa un ID utente al suo nodo visibile (se stesso o il suo supernodo)
         function getRepresentativeId(rawId) {
             if (rawId === egoRawNode.id) return egoRawNode.id;
             const rawNode = nodeById.get(rawId);
@@ -208,15 +294,13 @@ d3.json("dataset/egoNetwork.json").then(data => {
             return expandedCircles.has(rawNode.circle) ? rawId : `cluster_${rawNode.circle}`;
         }
 
-        // 3. Aggregazione e deduplicazione degli archi
         const edgeBundles = new Map();
 
         rawEdges.forEach(e => {
             const repS = getRepresentativeId(e.source);
             const repT = getRepresentativeId(e.target);
-            if (!repS || !repT || repS === repT) return; // Ignora archi interni ai supernodi compressi
+            if (!repS || !repT || repS === repT) return;
 
-            // I link EGO -> Supernodo sono già stati creati sopra
             if (e.value === 2 && (repS.startsWith("cluster_") || repT.startsWith("cluster_"))) {
                 return;
             }
@@ -237,7 +321,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
         edgeBundles.forEach(linkObj => visibleLinks.push(linkObj));
 
-        // Calcolo del grado visibile per ciascun nodo
         const degreeMap = new Map();
         visibleNodes.forEach(n => degreeMap.set(n.id, 0));
         visibleLinks.forEach(l => {
@@ -249,15 +332,14 @@ d3.json("dataset/egoNetwork.json").then(data => {
         return { visibleNodes, visibleLinks };
     }
 
-    // Inizializzazione simulazione Force-Directed
     const simulation = d3.forceSimulation()
         .force("link", d3.forceLink()
             .id(d => d.id)
             .distance(d => {
-                if (d.isClusterLink) return 190;   // Distanza Ego -> Supernodo
-                if (d.value === 2) return 220;     // Distanza Ego -> Nodo singolo espanso
-                if (d.isInterCluster) return 140;  // Distanza tra cluster diversi
-                return 40;                         // Distanza stretta intra-cerchia (compatta i cluster)
+                if (d.isClusterLink) return 190;
+                if (d.value === 2) return 220;
+                if (d.isInterCluster) return 140;
+                return 40;
             })
             .strength(d => {
                 if (d.isClusterLink) return 0.35;
@@ -274,7 +356,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
     let currentLinks = [];
 
     function updateGraph() {
-        // Salva le posizioni correnti prima di ricostruire
         currentNodes.forEach(n => {
             if (n.x !== undefined && n.y !== undefined) {
                 positionCache.set(n.id, { x: n.x, y: n.y });
@@ -285,7 +366,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
         currentNodes = visibleNodes;
         currentLinks = visibleLinks;
 
-        // Aggiorna badge informativo
         d3.select("#network-stats").text(
             `${visibleNodes.length} Nodi visibili (${expandedCircles.size}/${allCircleNames.length} cerchie espanse) | ${visibleLinks.length} Legami`
         );
@@ -332,9 +412,8 @@ d3.json("dataset/egoNetwork.json").then(data => {
             .attr("fill", d => getNodeColor(d))
             .call(drag(simulation))
             .on("click", (event, d) => {
-                if (event.defaultPrevented) return; // Ignora se era un trascinamento (drag)
+                if (event.defaultPrevented) return;
                 if (d.isSupernode) {
-                    // Espandi il supernodo cliccato
                     positionCache.set(d.id, { x: d.x, y: d.y });
                     expandedCircles.add(d.circle);
                     tooltip.style("opacity", 0);
@@ -342,7 +421,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
                 }
             })
             .on("dblclick", (event, d) => {
-                // Doppio click su un membro di una cerchia espansa -> comprimi di nuovo in supernodo
                 if (!d.isSupernode && d.circle !== "EGO" && expandedCircles.has(d.circle)) {
                     expandedCircles.delete(d.circle);
                     tooltip.style("opacity", 0);
@@ -381,6 +459,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
             });
 
         const nodeMerged = nodeEnter.merge(nodeSelection);
+        resetHighlight();
 
         // 3. Rendering Etichette
         const labelSelection = labelsLayer
@@ -405,7 +484,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
         applyLabelVisibility(labelMerged);
 
-        // Aggiorna la simulazione fisica
         simulation.nodes(visibleNodes);
         simulation.force("link").links(visibleLinks);
         simulation.alpha(0.75).restart();
@@ -436,7 +514,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
         });
     }
 
-    // Eventi UI della toolbar
     d3.select("#label-mode").on("change", () => {
         applyLabelVisibility(labelsLayer.selectAll("text"));
     });
@@ -472,7 +549,8 @@ d3.json("dataset/egoNetwork.json").then(data => {
             .on("end", dragended);
     }
 
-    // Avvio primo rendering
+    // Inizializzazione legenda e primo rendering del grafo
+    renderLegend();
     updateGraph();
 
 }).catch(error => {

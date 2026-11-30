@@ -1,57 +1,64 @@
 <!DOCTYPE html>
 <html style="scrollbar-color: royalblue #f2f2f2; scrollbar-width: thin;">
 
-  <head>
+    <head>
       <meta charset="UTF-8">
       <title>Ego Network</title>
 
       <!--EVENTUALE INSERIMENTO ICONE-->
 
       <link rel="stylesheet" type="text/css" href="style.css" />
-  </head>
+    </head>
 
-  <body>
-    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <body>
+        <script src="https://d3js.org/d3.v7.min.js"></script>
 
-    <header class="toolbar">
-        <div class="title-group">
-            <h1>Ego Network</h1>
-            <span id="network-stats" class="stats-badge">Caricamento dati...</span>
-        </div>
-
-        <!-- Controlli Aggregazione Cluster -->
-        <div class="control-item">
-            <button id="expand-all" title="Espandi tutte le cerchie">Espandi tutto</button>
-            <button id="collapse-all" title="Comprimi tutte le cerchie in supernodi">Comprimi tutto</button>
-        </div>
-
-        <div class="controls-group">
-            <!--ZOOMING-->
-            <div class="control-item">
-                <button id="zoom-in" title="Ingrandisci">+</button>
-                <button id="zoom-out" title="Riduci">-</button>
-                <button id="zoom-reset" title="Ripristina vista">Reset</button>
+        <header class="toolbar">
+            <div class="title-group">
+                <h1>Ego Network Analysis</h1>
+                <span id="network-stats" class="stats-badge">Caricamento dati...</span>
             </div>
 
-            <!--DETAILS ON DEMAND-->
-            <div class="control-item">
-                <label for="label-mode">Id nodi:</label>
-                <select id="label-mode">
-                    <option value="default" selected>Mostra utente Ego e Supernodi</option>
-                    <option value="all">Mostra tutto</option>
-                    <option value="none">Nascondi tutto</option>
-                </select>
+            <div class="controls-group">
+                <!-- Controlli Aggregazione Cluster -->
+                <div class="control-item">
+                    <button id="expand-all" title="Espandi tutte le cerchie">Espandi tutto</button>
+                    <button id="collapse-all" title="Comprimi tutte le cerchie in supernodi">Comprimi tutto</button>
+                </div>
+
+                <!-- Controlli Zooming -->
+                <div class="control-item">
+                    <button id="zoom-in" title="Ingrandisci">+</button>
+                    <button id="zoom-out" title="Riduci">−</button>
+                    <button id="zoom-reset" title="Ripristina vista">Reset</button>
+                </div>
+
+                <!-- Controllo Details-on-demand: Hide/Show Labels -->
+                <div class="control-item">
+                    <label for="label-mode">Etichette:</label>
+                    <select id="label-mode">
+                        <option value="default" selected>Ego e Supernodi</option>
+                        <option value="all">Mostra tutte</option>
+                        <option value="none">Nascondi tutte</option>
+                    </select>
+                </div>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <!--Area principale disegno-->
-    <main id="graph-container"></main>
+        <main id="graph-container">
+            <!-- Legenda laterale a tendina -->
+            <aside id="legend-panel" class="legend-panel">
+                <div id="legend-toggle" class="legend-header" title="Clicca per aprire o chiudere la legenda">
+                    <span>Legenda Cerchie</span>
+                    <span id="legend-arrow" class="legend-arrow">▾</span>
+                </div>
+                <div id="legend-content" class="legend-content"></div>
+            </aside>
+        </main>
 
-    <!--tooltip dinamico-->
-    <div id="tooltip" class="tooltip"></div>
+        <div id="tooltip" class="tooltip"></div>
 
-    <script type="text/javascript" src="script.js"></script>
+        <script type="text/javascript" src="script.js"></script>
     </body>
 
 </html>
