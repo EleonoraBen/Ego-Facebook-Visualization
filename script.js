@@ -46,7 +46,6 @@ const labelsLayer = g.append("g").attr("class", "labels-layer");
 
 d3.json("dataset/egoNetwork.json").then(data => {
     const rawNodes = data.nodes;
-    const rawEdges = data.edges;
 
     // Indicizzazione dei nodi grezzi e raggruppamento per cerchia
     const nodeById = new Map();
@@ -64,6 +63,37 @@ d3.json("dataset/egoNetwork.json").then(data => {
             circlesMap.get(n.circle).push(n);
         }
     });
+
+    // Deduplicazione degli archi non orientati (es. (u, v) e (v, u) presenti nel dataset SNAP)
+    const uniqueEdgesMap = new Map();
+    data.edges.forEach(e => {
+        if (e.source === e.target) return;
+        if (!nodeById.has(e.source) || !nodeById.has(e.target)) return;
+
+        const key = [String(e.source), String(e.target)].sort().join("||");
+        if (!uniqueEdgesMap.has(key)) {
+            uniqueEdgesMap.set(key, { ...e });
+        } else if (e.value === 2) {
+            uniqueEdgesMap.get(key).value = 2;
+        }
+    });
+    const rawEdges = Array.from(uniqueEdgesMap.values());
+
+    // Calcolo del grado totale reale (su archi univoci) per ogni nodo
+    const totalDegreeMap = new Map();
+    rawNodes.forEach(n => totalDegreeMap.set(n.id, 0));
+    rawEdges.forEach(e => {
+        totalDegreeMap.set(e.source, (totalDegreeMap.get(e.source) || 0) + 1);
+        totalDegreeMap.set(e.target, (totalDegreeMap.get(e.target) || 0) + 1);
+    });
+    rawNodes.forEach(n => {
+        n.totalDegree = totalDegreeMap.get(n.id) || 0;
+    });
+
+    // Calcolo range del grado tra i nodi delle cerchie (escluso EGO) per scalare i raggi
+    const alterNodes = rawNodes.filter(n => n.circle !== "EGO");
+    const minAlterDegree = d3.min(alterNodes, n => n.totalDegree) || 1;
+    const maxAlterDegree = Math.max(minAlterDegree + 1, d3.max(alterNodes, n => n.totalDegree) || 2);
 
     // Ordina le cerchie nominali per numero di membri decrescente
     const namedCircles = Array.from(circlesMap.keys())
@@ -103,9 +133,15 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
     const circleScale = d3.scaleOrdinal(customTop12Colors).domain(top12Circles);
 
+    // Scala radice quadrata per i supernodi (area proporzionale al numero di membri)
     const supernodeRadiusScale = d3.scaleSqrt()
         .domain([1, maxCircleSize])
         .range([13, 38]);
+
+    // Scala radice quadrata per i singoli nodi (area proporzionale al numero di collegamenti)
+    const alterRadiusScale = d3.scaleSqrt()
+        .domain([minAlterDegree, maxAlterDegree])
+        .range([4.5, 14.5]);
 
     function getNodeColor(d) {
         if (d.circle === "EGO") return "#0f172a";
@@ -115,9 +151,14 @@ d3.json("dataset/egoNetwork.json").then(data => {
     }
 
     function getNodeRadius(d) {
-        if (d.circle === "EGO") return 20;
+        if (d.circle === "EGO") return 22;
         if (d.isSupernode) return supernodeRadiusScale(d.memberCount);
-        return 6;
+        return alterRadiusScale(d.totalDegree || 1);
+    }
+
+    // Formatta l'etichetta breve per i supernodi sul grafo (es. "circle 8" -> "C8")
+    function formatSupernodeLabel(circleName) {
+        return circleName.replace(/^(?:circle|cerchia)[\s_-]*(\d+)$/i, "C$1");
     }
 
     // Verifica se un arco collega l'Utente Ego (sia a un supernodo sia a un nodo espanso)
@@ -129,7 +170,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
     function getDefaultLinkOpacity(d) {
         if (d.isClusterLink) return 0.5;
-        if (isEgoLink(d)) return 0.3; // Opacità alta affinché i raggi verso i singoli nodi risultino ben neri
+        if (isEgoLink(d)) return 0.3;
         return 0.5;
     }
 
@@ -172,7 +213,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
                     .style("opacity", d => d.circle === circleKey ? 1 : 0.15);
                 linksLayer.selectAll("line")
                     .style("stroke-opacity", d => {
-                        if (circleKey === "EGO" && isEgoLink(d)) return 0.85;
+                        if (circleKey === "EGO" && isEgoLink(d)) return 0.75;
                         return 0.06;
                     });
             })
@@ -256,7 +297,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
                 visibleNodes.push({
                     id: clusterId,
-                    label: circleName.replace(/^(?:circle|cerchia)[\s_-]*(\d+)$/i, "C$1"),
+                    label: formatSupernodeLabel(circleName),
                     circle: circleName,
                     isSupernode: true,
                     memberCount: members.length,
@@ -345,7 +386,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
                 if (d.isClusterLink) return 190;
                 if (d.value === 2) return 220;
                 if (d.isInterCluster) return 140;
-                return 40;
+                return 45;
             })
             .strength(d => {
                 if (d.isClusterLink) return 0.35;
@@ -354,9 +395,9 @@ d3.json("dataset/egoNetwork.json").then(data => {
                 return 0.7;
             })
         )
-        .force("charge", d3.forceManyBody().strength(d => d.isSupernode ? -320 : -90))
+        .force("charge", d3.forceManyBody().strength(d => d.isSupernode ? -320 : -95))
         .force("center", d3.forceCenter(width / 2, height / 2))
-        .force("collide", d3.forceCollide().radius(d => getNodeRadius(d) + 5));
+        .force("collide", d3.forceCollide().radius(d => getNodeRadius(d) + (d.isSupernode ? 5 : 3)));
 
     let currentNodes = [];
     let currentLinks = [];
@@ -376,7 +417,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
             `${visibleNodes.length} Nodi visibili (${expandedCircles.size}/${allCircleNames.length} cerchie espanse) | ${visibleLinks.length} Legami`
         );
 
-        // 1. Rendering Archi (Neri continui per Ego, Grigi continui per le cerchie)
+        // 1. Rendering Archi
         const linkSelection = linksLayer
             .selectAll("line")
             .data(visibleLinks, d => `${d.source}-${d.target}`);
@@ -439,13 +480,18 @@ d3.json("dataset/egoNetwork.json").then(data => {
                 } else if (d.circle === "EGO") {
                     tooltip.style("opacity", 1).html(`
                         <strong>${d.label}</strong> (Fulcro della rete)<br>
-                        Cerchie sociali totali: ${allCircleNames.length}
+                        Connessioni totali: <strong>${d.totalDegree}</strong><br>
+                        Cerchie sociali: ${allCircleNames.length}
                     `);
                 } else {
+                    const hasGrouped = d.totalDegree > d.visibleDegree;
+                    const visibleLine = hasGrouped
+                        ? `<br>Connessioni visibili: <strong>${d.visibleDegree}</strong>`
+                        : "";
                     tooltip.style("opacity", 1).html(`
                         <strong>${d.label}</strong> (ID: ${d.id})<br>
                         Cerchia: <strong>${d.circle}</strong><br>
-                        Connessioni visibili: ${d.visibleDegree}
+                        Connessioni totali: <strong>${d.totalDegree}</strong>${visibleLine}
                         <span class="tooltip-hint">Doppio click per comprimere la cerchia</span>
                     `);
                 }
@@ -481,6 +527,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
             .text(d => d.label);
 
         const labelMerged = labelEnter.merge(labelSelection)
+            .attr("dx", d => getNodeRadius(d) + 5)
             .text(d => d.label);
 
         applyLabelVisibility(labelMerged);
