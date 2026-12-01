@@ -120,6 +120,19 @@ d3.json("dataset/egoNetwork.json").then(data => {
         return 6;
     }
 
+    // Verifica se un arco collega l'Utente Ego (sia a un supernodo sia a un nodo espanso)
+    function isEgoLink(d) {
+        const sId = typeof d.source === "object" ? d.source.id : d.source;
+        const tId = typeof d.target === "object" ? d.target.id : d.target;
+        return d.isClusterLink || d.value === 2 || sId === egoRawNode.id || tId === egoRawNode.id;
+    }
+
+    function getDefaultLinkOpacity(d) {
+        if (d.isClusterLink) return 0.5;
+        if (isEgoLink(d)) return 0.3; // Opacità alta affinché i raggi verso i singoli nodi risultino ben neri
+        return 0.5;
+    }
+
     // Costruzione della legenda laterale a tendina
     function renderLegend() {
         const legendContent = d3.select("#legend-content");
@@ -152,20 +165,21 @@ d3.json("dataset/egoNetwork.json").then(data => {
                     .text(countText);
             }
 
-            // Evidenziazione sul grafo al passaggio del mouse sulla legenda
             item.on("mouseover", () => {
                 nodesLayer.selectAll("circle")
                     .style("opacity", d => d.circle === circleKey ? 1 : 0.15);
                 labelsLayer.selectAll("text")
                     .style("opacity", d => d.circle === circleKey ? 1 : 0.15);
                 linksLayer.selectAll("line")
-                    .style("stroke-opacity", 0.06);
+                    .style("stroke-opacity", d => {
+                        if (circleKey === "EGO" && isEgoLink(d)) return 0.85;
+                        return 0.06;
+                    });
             })
             .on("mouseout", () => {
                 resetHighlight();
             });
 
-            // Click su una cerchia della legenda -> espande o comprime direttamente il cluster
             if (circleKey !== "EGO") {
                 item.on("click", () => {
                     if (expandedCircles.has(circleKey)) {
@@ -178,20 +192,17 @@ d3.json("dataset/egoNetwork.json").then(data => {
             }
         }
 
-        // 1. Fulcro e Non Classificati
         addSectionTitle("Ruoli Strutturali");
         addLegendRow(egoRawNode.label, "#0f172a", null, "EGO");
         if (circlesMap.has("Nessuna cerchia")) {
             addLegendRow("Nessuna cerchia", "#475569", `(${circlesMap.get("Nessuna cerchia").length})`, "Nessuna cerchia");
         }
 
-        // 2. Top 12 Cerchie Principali (colori univoci)
         addSectionTitle(`Top ${top12Circles.length} Cerchie Principali`);
         top12Circles.forEach(c => {
             addLegendRow(c, circleScale(c), `(${circlesMap.get(c).length})`, c);
         });
 
-        // 3. Cerchie Minori (grigio chiaro uniforme)
         if (minorCircles.length > 0) {
             addSectionTitle(`Cerchie Minori (${minorCircles.length})`);
             minorCircles.forEach(c => {
@@ -203,12 +214,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
     function resetHighlight() {
         nodesLayer.selectAll("circle").style("opacity", 1);
         labelsLayer.selectAll("text").style("opacity", 1);
-        linksLayer.selectAll("line").style("stroke-opacity", d => {
-            if (d.isClusterLink) return 0.5;
-            if (d.value === 2) return 0.16;
-            if (d.isInterCluster) return 0.35;
-            return 0.45;
-        });
+        linksLayer.selectAll("line").style("stroke-opacity", d => getDefaultLinkOpacity(d));
     }
 
     // Costruisce dinamicamente i nodi e gli archi visibili
@@ -250,7 +256,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
                 visibleNodes.push({
                     id: clusterId,
-                    label: `${circleName} (${members.length})`,
+                    label: circleName.replace(/^(?:circle|cerchia)[\s_-]*(\d+)$/i, "C$1"),
                     circle: circleName,
                     isSupernode: true,
                     memberCount: members.length,
@@ -370,7 +376,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
             `${visibleNodes.length} Nodi visibili (${expandedCircles.size}/${allCircleNames.length} cerchie espanse) | ${visibleLinks.length} Legami`
         );
 
-        // 1. Rendering Archi
+        // 1. Rendering Archi (Neri continui per Ego, Grigi continui per le cerchie)
         const linkSelection = linksLayer
             .selectAll("line")
             .data(visibleLinks, d => `${d.source}-${d.target}`);
@@ -378,21 +384,16 @@ d3.json("dataset/egoNetwork.json").then(data => {
         linkSelection.exit().remove();
 
         const linkEnter = linkSelection.enter()
-            .append("line")
-            .attr("class", d => d.isInterCluster ? "link link-inter-cluster" : "link");
+            .append("line");
 
         const linkMerged = linkEnter.merge(linkSelection)
+            .attr("class", d => isEgoLink(d) ? "link link-ego" : "link link-alter")
             .attr("stroke-width", d => {
                 if (d.isClusterLink) return Math.min(1.5 + Math.sqrt(d.bundleCount) * 0.4, 6);
                 if (d.isInterCluster) return Math.min(1 + Math.log2(d.bundleCount) * 0.6, 4);
-                return d.value === 2 ? 1.1 : 0.8;
+                return isEgoLink(d) ? 1.15 : 0.9;
             })
-            .attr("stroke-opacity", d => {
-                if (d.isClusterLink) return 0.5;
-                if (d.value === 2) return 0.16;
-                if (d.isInterCluster) return 0.35;
-                return 0.45;
-            });
+            .attr("stroke-opacity", d => getDefaultLinkOpacity(d));
 
         // 2. Rendering Nodi
         const nodeSelection = nodesLayer
@@ -549,7 +550,6 @@ d3.json("dataset/egoNetwork.json").then(data => {
             .on("end", dragended);
     }
 
-    // Inizializzazione legenda e primo rendering del grafo
     renderLegend();
     updateGraph();
 

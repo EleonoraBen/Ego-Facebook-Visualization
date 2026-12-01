@@ -209,16 +209,18 @@ button:hover, select:hover {
     flex-shrink: 0;
 }
 
-/* Stili degli archi */
+/* Stili degli archi (tutti continui, senza tratteggio) */
 .link {
-    stroke: #94a3b8;
     stroke-linecap: round;
     transition: stroke-opacity 0.2s ease;
 }
 
-.link-inter-cluster {
-    stroke: #64748b;
-    stroke-dasharray: 4 3;
+.link-ego {
+    stroke: #000000; /* Nero per tutti i collegamenti con Ego */
+}
+
+.link-alter {
+    stroke: #94a3b8; /* Grigio per i collegamenti tra nodi delle cerchie */
 }
 
 /* Stili dei nodi */
