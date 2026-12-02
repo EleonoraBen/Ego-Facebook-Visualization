@@ -51,7 +51,7 @@ body {
 .controls-group {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
 }
 
@@ -62,20 +62,29 @@ body {
     font-size: 0.875rem;
 }
 
-button, select {
-    padding: 6px 12px;
-    font-size: 0.85rem;
+button, select, input[type="text"] {
+    padding: 6px 10px;
+    font-size: 0.83rem;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     background-color: #ffffff;
     color: #1e293b;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button, select {
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 button:hover, select:hover {
     background-color: #f1f5f9;
     border-color: #94a3b8;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18);
 }
 
 #graph-container {
@@ -90,12 +99,10 @@ button:hover, select:hover {
     cursor: grabbing;
 }
 
-/* Legenda laterale a tendina */
-.legend-panel {
+/* Pannelli laterali a tendina (Task a sinistra, Legenda a destra) */
+.side-panel {
     position: absolute;
     top: 16px;
-    right: 16px;
-    width: 255px;
     background-color: rgba(255, 255, 255, 0.96);
     border: 1px solid #cbd5e1;
     border-radius: 8px;
@@ -106,20 +113,30 @@ button:hover, select:hover {
     cursor: default;
 }
 
-.legend-panel.collapsed {
-    width: auto;
-    min-width: 165px;
+.tasks-panel {
+    left: 16px;
+    width: 255px;
 }
 
-.legend-panel.collapsed .legend-content {
+.legend-panel {
+    right: 16px;
+    width: 255px;
+}
+
+.side-panel.collapsed {
+    width: auto;
+    min-width: 140px;
+}
+
+.side-panel.collapsed .panel-content {
     display: none;
 }
 
-.legend-panel.collapsed .legend-header {
+.side-panel.collapsed .panel-header {
     border-bottom: none;
 }
 
-.legend-header {
+.panel-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -135,15 +152,62 @@ button:hover, select:hover {
     transition: background-color 0.15s ease;
 }
 
-.legend-header:hover {
+.panel-header:hover {
     background-color: #e2e8f0;
 }
 
-.legend-arrow {
+.panel-arrow {
     font-size: 0.9rem;
     color: #475569;
 }
 
+/* Contenuto pannello Task */
+.tasks-content {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.task-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.task-block + .task-block {
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.task-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.task-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.task-input-row input[type="text"] {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-action-btn {
+    width: 100%;
+}
+
+.task-action-btn.active {
+    background-color: #e2e8f0;
+    border-color: #64748b;
+    font-weight: 600;
+}
+
+/* Contenuto Legenda */
 .legend-content {
     max-height: calc(100vh - 140px);
     overflow-y: auto;
@@ -209,18 +273,18 @@ button:hover, select:hover {
     flex-shrink: 0;
 }
 
-/* Stili degli archi (tutti continui, senza tratteggio) */
+/* Stili degli archi */
 .link {
     stroke-linecap: round;
     transition: stroke-opacity 0.2s ease;
 }
 
 .link-ego {
-    stroke: #000000; /* Nero per tutti i collegamenti con Ego */
+    stroke: #000000;
 }
 
 .link-alter {
-    stroke: #94a3b8; /* Grigio per i collegamenti tra nodi delle cerchie */
+    stroke: #94a3b8;
 }
 
 /* Stili dei nodi */

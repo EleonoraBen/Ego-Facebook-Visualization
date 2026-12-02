@@ -1,64 +1,112 @@
 <!DOCTYPE html>
-<html style="scrollbar-color: royalblue #f2f2f2; scrollbar-width: thin;">
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ego Network Visualization - InfoVis</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
 
-    <head>
-      <meta charset="UTF-8">
-      <title>Ego Network</title>
+    <header class="toolbar">
+        <div class="title-group">
+            <h1>Ego Network Analysis</h1>
+            <span id="network-stats" class="stats-badge">Caricamento dati...</span>
+        </div>
 
-      <!--EVENTUALE INSERIMENTO ICONE-->
-
-      <link rel="stylesheet" type="text/css" href="style.css" />
-    </head>
-
-    <body>
-        <script src="https://d3js.org/d3.v7.min.js"></script>
-
-        <header class="toolbar">
-            <div class="title-group">
-                <h1>Ego Network Analysis</h1>
-                <span id="network-stats" class="stats-badge">Caricamento dati...</span>
+        <div class="controls-group">
+            <!-- Controlli Aggregazione Cluster -->
+            <div class="control-item">
+                <button id="expand-all" title="Espandi tutte le cerchie">Espandi tutto</button>
+                <button id="collapse-all" title="Comprimi tutte le cerchie in supernodi">Comprimi tutto</button>
             </div>
 
-            <div class="controls-group">
-                <!-- Controlli Aggregazione Cluster -->
-                <div class="control-item">
-                    <button id="expand-all" title="Espandi tutte le cerchie">Espandi tutto</button>
-                    <button id="collapse-all" title="Comprimi tutte le cerchie in supernodi">Comprimi tutto</button>
+            <!-- Controlli Zooming -->
+            <div class="control-item">
+                <button id="zoom-in" title="Ingrandisci">+</button>
+                <button id="zoom-out" title="Riduci">−</button>
+                <button id="zoom-reset" title="Ripristina vista">Reset</button>
+            </div>
+
+            <!-- Controllo Details-on-demand: Hide/Show Labels -->
+            <div class="control-item">
+                <label for="label-mode">Etichette:</label>
+                <select id="label-mode">
+                    <option value="default" selected>EGO e Supernodi</option>
+                    <option value="all">Mostra tutte</option>
+                    <option value="none">Nascondi tutte</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main id="graph-container">
+        <!-- Pannello laterale sinistro: Task -->
+        <aside id="tasks-panel" class="side-panel tasks-panel">
+            <div id="tasks-toggle" class="panel-header" title="Clicca per aprire o chiudere il pannello Task">
+                <span>Task</span>
+                <span id="tasks-arrow" class="panel-arrow">▾</span>
+            </div>
+            <div id="tasks-content" class="panel-content tasks-content">
+                <!-- Task 1: Locate node <ID> -->
+                <div class="task-block">
+                    <label for="node-search" class="task-label">Ricerca nodo</label>
+                    <div class="task-input-row">
+                        <input type="text" id="node-search" placeholder="es. 71" autocomplete="off">
+                        <button id="search-btn" title="Cerca nodo">Cerca</button>
+                    </div>
                 </div>
 
-                <!-- Controlli Zooming -->
-                <div class="control-item">
-                    <button id="zoom-in" title="Ingrandisci">+</button>
-                    <button id="zoom-out" title="Riduci">−</button>
-                    <button id="zoom-reset" title="Ripristina vista">Reset</button>
+                <!-- Task 2: Verify direct link (idA, idB) -->
+                <div class="task-block">
+                    <label for="edge-search" class="task-label">Verifica legame diretto</label>
+                    <div class="task-input-row">
+                        <input type="text" id="edge-search" placeholder="es. 71, 0" autocomplete="off">
+                        <button id="edge-search-btn" title="Verifica legame diretto">Verifica</button>
+                    </div>
                 </div>
 
-                <!-- Controllo Details-on-demand: Hide/Show Labels -->
-                <div class="control-item">
-                    <label for="label-mode">Etichette:</label>
-                    <select id="label-mode">
-                        <option value="default" selected>Ego e Supernodi</option>
-                        <option value="all">Mostra tutte</option>
-                        <option value="none">Nascondi tutte</option>
-                    </select>
+                <!-- Task 4: Max-degree node inside circleID -->
+                <div class="task-block">
+                    <label for="circle-hub-search" class="task-label">Nodo più connesso nella cerchia</label>
+                    <div class="task-input-row">
+                        <input type="text" id="circle-hub-search" placeholder="es. circle 8" autocomplete="off">
+                        <button id="circle-hub-btn" title="Trova nodo più connesso nella cerchia">Cerca</button>
+                    </div>
+                </div>
+
+                <!-- Task 7: Common neighbors of (idA, idB) excluding EGO -->
+                <div class="task-block">
+                    <label for="common-nodes-search" class="task-label">Nodi in comune</label>
+                    <div class="task-input-row">
+                        <input type="text" id="common-nodes-search" placeholder="es. 26,188" autocomplete="off">
+                        <button id="common-nodes-btn" title="Trova nodi in comune">Cerca</button>
+                    </div>
+                </div>
+
+                <!-- Task 8: Isolated nodes (degree = 1) -->
+                <div class="task-block">
+                    <label for="isolated-nodes-btn" class="task-label">Trova utenti isolati</label>
+                    <div class="task-input-row">
+                        <button id="isolated-nodes-btn" class="task-action-btn" title="Evidenzia gli utenti con grado 1">Trova</button>
+                    </div>
                 </div>
             </div>
-        </header>
+        </aside>
 
-        <main id="graph-container">
-            <!-- Legenda laterale a tendina -->
-            <aside id="legend-panel" class="legend-panel">
-                <div id="legend-toggle" class="legend-header" title="Clicca per aprire o chiudere la legenda">
-                    <span>Legenda Cerchie</span>
-                    <span id="legend-arrow" class="legend-arrow">▾</span>
-                </div>
-                <div id="legend-content" class="legend-content"></div>
-            </aside>
-        </main>
+        <!-- Legenda laterale destra a tendina -->
+        <aside id="legend-panel" class="side-panel legend-panel">
+            <div id="legend-toggle" class="panel-header" title="Clicca per aprire o chiudere la legenda">
+                <span>Legenda Cerchie</span>
+                <span id="legend-arrow" class="panel-arrow">▾</span>
+            </div>
+            <div id="legend-content" class="panel-content legend-content"></div>
+        </aside>
+    </main>
 
-        <div id="tooltip" class="tooltip"></div>
+    <div id="tooltip" class="tooltip"></div>
 
-        <script type="text/javascript" src="script.js"></script>
-    </body>
-
+    <script src="script.js"></script>
+</body>
 </html>
