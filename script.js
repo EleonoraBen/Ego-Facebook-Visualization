@@ -1,6 +1,8 @@
 const container = document.getElementById("graph-container");
 const width = container.clientWidth;
 const height = container.clientHeight;
+const centerX = width / 2;
+const centerY = height / 2;
 
 const svg = d3.select("#graph-container")
     .append("svg")
@@ -99,12 +101,14 @@ d3.json("dataset/egoNetwork.json").then(data => {
     });
     const rawEdges = Array.from(uniqueEdgesMap.values());
 
-    // Calcolo del grado totale reale e del grado intra-cerchia per ogni nodo
+    // Calcolo del grado totale, grado intra-cerchia e grado inter-cerchia (escluso EGO)
     const totalDegreeMap = new Map();
     const intraCircleDegreeMap = new Map();
+    const interCircleDegreeMap = new Map();
     rawNodes.forEach(n => {
         totalDegreeMap.set(n.id, 0);
         intraCircleDegreeMap.set(n.id, 0);
+        interCircleDegreeMap.set(n.id, 0);
     });
 
     rawEdges.forEach(e => {
@@ -113,15 +117,21 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
         const nodeS = nodeById.get(e.source);
         const nodeT = nodeById.get(e.target);
-        if (nodeS && nodeT && nodeS.circle === nodeT.circle && nodeS.circle !== "EGO") {
-            intraCircleDegreeMap.set(e.source, (intraCircleDegreeMap.get(e.source) || 0) + 1);
-            intraCircleDegreeMap.set(e.target, (intraCircleDegreeMap.get(e.target) || 0) + 1);
+        if (nodeS && nodeT && nodeS.circle !== "EGO" && nodeT.circle !== "EGO") {
+            if (nodeS.circle === nodeT.circle) {
+                intraCircleDegreeMap.set(e.source, (intraCircleDegreeMap.get(e.source) || 0) + 1);
+                intraCircleDegreeMap.set(e.target, (intraCircleDegreeMap.get(e.target) || 0) + 1);
+            } else {
+                interCircleDegreeMap.set(e.source, (interCircleDegreeMap.get(e.source) || 0) + 1);
+                interCircleDegreeMap.set(e.target, (interCircleDegreeMap.get(e.target) || 0) + 1);
+            }
         }
     });
 
     rawNodes.forEach(n => {
         n.totalDegree = totalDegreeMap.get(n.id) || 0;
         n.intraCircleDegree = intraCircleDegreeMap.get(n.id) || 0;
+        n.interCircleDegree = interCircleDegreeMap.get(n.id) || 0;
     });
 
     // Calcolo range del grado tra i nodi delle cerchie (escluso EGO) per scalare i raggi
@@ -146,6 +156,37 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
     const maxCircleSize = d3.max(allCircleNames, c => circlesMap.get(c).length) || 1;
 
+    // Distribuzione angolare alternata (grande/piccola) per evitare collisioni tra cluster espansi
+    const interleavedCircles = [];
+    let leftIdx = 0;
+    let rightIdx = allCircleNames.length - 1;
+    while (leftIdx <= rightIdx) {
+        interleavedCircles.push(allCircleNames[leftIdx++]);
+        if (leftIdx <= rightIdx) {
+            interleavedCircles.push(allCircleNames[rightIdx--]);
+        }
+    }
+
+    const circleAngleMap = new Map();
+    interleavedCircles.forEach((c, idx) => {
+        const angle = (2 * Math.PI * idx) / interleavedCircles.length - Math.PI / 2;
+        circleAngleMap.set(c, angle);
+    });
+
+    const baseOrbitRadius = Math.max(185, Math.min(width, height) * 0.28);
+
+    function getClusterAnchor(circleName, isExpanded = false) {
+        if (circleName === "EGO") return { x: centerX, y: centerY };
+        const angle = circleAngleMap.get(circleName) || 0;
+        const size = (circlesMap.get(circleName) || []).length;
+        const radiusOffset = isExpanded ? Math.sqrt(size) * 14 : Math.sqrt(size) * 3.5;
+        const r = baseOrbitRadius + radiusOffset;
+        return {
+            x: centerX + r * Math.cos(angle),
+            y: centerY + r * Math.sin(angle)
+        };
+    }
+
     const expandedCircles = new Set();
     const positionCache = new Map();
 
@@ -155,6 +196,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
     let searchedCircleHubId = null;   // Task 4: String(id) del nodo con più collegamenti nella cerchia
     let searchedCommonNodes = null;   // Task 7: Set di String(id) dei vicini in comune (escluso EGO)
     let searchedIsolatedNodes = null; // Task 8: Set di String(id) degli utenti isolati (grado = 1)
+    let searchedBridgeNodes = null;   // Task 9: Set di String(id) degli utenti bridge (legami inter-cerchia)
 
     // Palette a 12 tinte univoche
     const customTop12Colors = [
@@ -238,8 +280,9 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
     function getDefaultLinkOpacity(d) {
         if (d.isClusterLink) return 0.5;
-        if (isEgoLink(d)) return 0.3;
-        return 0.5;
+        if (isEgoLink(d)) return 0.28;
+        if (d.isInterCluster) return 0.35;
+        return 0.6;
     }
 
     function getDefaultLinkWidth(d) {
@@ -384,6 +427,16 @@ d3.json("dataset/egoNetwork.json").then(data => {
             linksLayer.selectAll("line")
                 .style("stroke-opacity", 0.06)
                 .attr("stroke-width", d => getDefaultLinkWidth(d));
+        } else if (searchedBridgeNodes !== null) {
+            nodesLayer.selectAll("circle")
+                .style("opacity", d => (!d.isSupernode && searchedBridgeNodes.has(String(d.id))) ? 1 : 0.15);
+
+            labelsLayer.selectAll("text")
+                .style("opacity", d => (!d.isSupernode && searchedBridgeNodes.has(String(d.id))) ? 1 : 0.15);
+
+            linksLayer.selectAll("line")
+                .style("stroke-opacity", 0.06)
+                .attr("stroke-width", d => getDefaultLinkWidth(d));
         } else {
             nodesLayer.selectAll("circle")
                 .style("opacity", 1);
@@ -402,16 +455,18 @@ d3.json("dataset/egoNetwork.json").then(data => {
         const visibleNodes = [];
         const visibleLinks = [];
 
-        const egoPos = positionCache.get(egoRawNode.id) || { x: width / 2, y: height / 2 };
+        const egoPos = positionCache.get(egoRawNode.id) || { x: centerX, y: centerY };
         visibleNodes.push({
             ...egoRawNode,
             label: "EGO",
             isSupernode: false,
             x: egoPos.x,
-            y: egoPos.y
+            y: egoPos.y,
+            fx: egoPos.x,
+            fy: egoPos.y
         });
 
-        allCircleNames.forEach((circleName, idx) => {
+        allCircleNames.forEach(circleName => {
             const members = circlesMap.get(circleName);
             const clusterId = `cluster_${circleName}`;
 
@@ -427,11 +482,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
                             y: d3.mean(memberPositions, p => p.y)
                         };
                     } else {
-                        const angle = (2 * Math.PI * idx) / allCircleNames.length;
-                        initPos = {
-                            x: width / 2 + 180 * Math.cos(angle),
-                            y: height / 2 + 180 * Math.sin(angle)
-                        };
+                        initPos = getClusterAnchor(circleName, false);
                     }
                 }
 
@@ -453,15 +504,15 @@ d3.json("dataset/egoNetwork.json").then(data => {
                     bundleCount: members.length
                 });
             } else {
-                const parentPos = positionCache.get(clusterId) || { x: width / 2, y: height / 2 };
+                const parentPos = positionCache.get(clusterId) || getClusterAnchor(circleName, true);
 
                 members.forEach((m, mIdx) => {
                     let mPos = positionCache.get(m.id);
                     if (!mPos) {
                         const angle = (2 * Math.PI * mIdx) / members.length;
                         mPos = {
-                            x: parentPos.x + 25 * Math.cos(angle),
-                            y: parentPos.y + 25 * Math.sin(angle)
+                            x: parentPos.x + 22 * Math.cos(angle),
+                            y: parentPos.y + 22 * Math.sin(angle)
                         };
                     }
                     visibleNodes.push({
@@ -492,6 +543,12 @@ d3.json("dataset/egoNetwork.json").then(data => {
                 return;
             }
 
+            const rawS = nodeById.get(e.source);
+            const rawT = nodeById.get(e.target);
+            const crossCircle = rawS && rawT &&
+                rawS.circle !== "EGO" && rawT.circle !== "EGO" &&
+                rawS.circle !== rawT.circle;
+
             const key = [repS, repT].sort().join("||");
             if (!edgeBundles.has(key)) {
                 edgeBundles.set(key, {
@@ -499,7 +556,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
                     target: repT,
                     value: e.value,
                     bundleCount: 1,
-                    isInterCluster: e.value === 1 && (repS.startsWith("cluster_") || repT.startsWith("cluster_"))
+                    isInterCluster: Boolean(crossCircle)
                 });
             } else {
                 edgeBundles.get(key).bundleCount += 1;
@@ -519,25 +576,38 @@ d3.json("dataset/egoNetwork.json").then(data => {
         return { visibleNodes, visibleLinks };
     }
 
+    // Simulazione Force-Directed calibrata a cluster raggruppati
     const simulation = d3.forceSimulation()
         .force("link", d3.forceLink()
             .id(d => d.id)
             .distance(d => {
-                if (d.isClusterLink) return 190;
-                if (d.value === 2) return 220;
-                if (d.isInterCluster) return 140;
-                return 45;
+                if (d.isClusterLink) return baseOrbitRadius;
+                if (d.value === 2) return baseOrbitRadius + 20;
+                if (d.isInterCluster) return 220;
+                return 28;
             })
             .strength(d => {
-                if (d.isClusterLink) return 0.35;
-                if (d.value === 2) return 0.05;
-                if (d.isInterCluster) return 0.08;
-                return 0.7;
+                if (d.isClusterLink) return 0.25;
+                if (d.value === 2) return 0.02;
+                if (d.isInterCluster) return 0.025;
+                return 0.85;
             })
         )
-        .force("charge", d3.forceManyBody().strength(d => d.isSupernode ? -320 : -95))
-        .force("center", d3.forceCenter(width / 2, height / 2))
-        .force("collide", d3.forceCollide().radius(d => getNodeRadius(d) + (d.isSupernode ? 5 : 3)));
+        .force("charge", d3.forceManyBody().strength(d => {
+            if (d.circle === "EGO") return -450;
+            if (d.isSupernode) return -380;
+            return -55;
+        }))
+        .force("x", d3.forceX(d => getClusterAnchor(d.circle, !d.isSupernode).x)
+            .strength(d => d.circle === "EGO" ? 0.5 : (d.isSupernode ? 0.14 : 0.18))
+        )
+        .force("y", d3.forceY(d => getClusterAnchor(d.circle, !d.isSupernode).y)
+            .strength(d => d.circle === "EGO" ? 0.5 : (d.isSupernode ? 0.14 : 0.18))
+        )
+        .force("collide", d3.forceCollide()
+            .radius(d => getNodeRadius(d) + (d.isSupernode ? 10 : 4))
+            .strength(0.85)
+        );
 
     let currentNodes = [];
     let currentLinks = [];
@@ -670,7 +740,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
         simulation.nodes(visibleNodes);
         simulation.force("link").links(visibleLinks);
-        simulation.alpha(0.75).restart();
+        simulation.alpha(0.8).restart();
 
         simulation.on("tick", () => {
             linkMerged
@@ -707,6 +777,9 @@ d3.json("dataset/egoNetwork.json").then(data => {
             if (searchedIsolatedNodes !== null && !d.isSupernode && searchedIsolatedNodes.has(String(d.id))) {
                 return "block";
             }
+            if (searchedBridgeNodes !== null && !d.isSupernode && searchedBridgeNodes.has(String(d.id))) {
+                return "block";
+            }
             if (mode === "all") return "block";
             if (mode === "none") return "none";
             return (d.circle === "EGO" || d.isSupernode) ? "block" : "none";
@@ -729,6 +802,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
         if (searchedCircleHubId !== null) clearCircleHubSearch(false);
         if (searchedCommonNodes !== null) clearCommonNeighborsSearch(false);
         if (searchedIsolatedNodes !== null) clearIsolatedNodesSearch(false);
+        if (searchedBridgeNodes !== null) clearBridgeNodesSearch(false);
 
         searchedNodeId = String(foundRaw.id);
 
@@ -790,6 +864,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
         if (searchedCircleHubId !== null) clearCircleHubSearch(false);
         if (searchedCommonNodes !== null) clearCommonNeighborsSearch(false);
         if (searchedIsolatedNodes !== null) clearIsolatedNodesSearch(false);
+        if (searchedBridgeNodes !== null) clearBridgeNodesSearch(false);
 
         searchedEdgeNodes = [String(nodeA.id), String(nodeB.id)];
 
@@ -856,6 +931,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
         if (searchedEdgeNodes !== null) clearEdgeSearch(false);
         if (searchedCommonNodes !== null) clearCommonNeighborsSearch(false);
         if (searchedIsolatedNodes !== null) clearIsolatedNodesSearch(false);
+        if (searchedBridgeNodes !== null) clearBridgeNodesSearch(false);
 
         const hubNode = members.reduce((best, curr) => {
             if (curr.totalDegree !== best.totalDegree) {
@@ -935,6 +1011,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
         if (searchedEdgeNodes !== null) clearEdgeSearch(false);
         if (searchedCircleHubId !== null) clearCircleHubSearch(false);
         if (searchedIsolatedNodes !== null) clearIsolatedNodesSearch(false);
+        if (searchedBridgeNodes !== null) clearBridgeNodesSearch(false);
 
         searchedCommonNodes = new Set(commonIds);
 
@@ -998,6 +1075,7 @@ d3.json("dataset/egoNetwork.json").then(data => {
         if (searchedEdgeNodes !== null) clearEdgeSearch(false);
         if (searchedCircleHubId !== null) clearCircleHubSearch(false);
         if (searchedCommonNodes !== null) clearCommonNeighborsSearch(false);
+        if (searchedBridgeNodes !== null) clearBridgeNodesSearch(false);
 
         searchedIsolatedNodes = new Set(isolatedIds);
         d3.select("#isolated-nodes-btn").classed("active", true);
@@ -1030,9 +1108,60 @@ d3.json("dataset/egoNetwork.json").then(data => {
 
     d3.select("#isolated-nodes-btn").on("click", executeIsolatedNodesSearch);
 
+    // --- Task 9: Trova utenti bridge (legami con utenti di cerchie diverse) ---
+    function executeBridgeNodesSearch() {
+        if (searchedBridgeNodes !== null) {
+            clearBridgeNodesSearch();
+            return;
+        }
+
+        const bridgeIds = alterNodes
+            .filter(n => n.interCircleDegree > 0)
+            .map(n => String(n.id));
+
+        if (bridgeIds.length === 0) return;
+
+        if (searchedNodeId !== null) clearNodeSearch(false);
+        if (searchedEdgeNodes !== null) clearEdgeSearch(false);
+        if (searchedCircleHubId !== null) clearCircleHubSearch(false);
+        if (searchedCommonNodes !== null) clearCommonNeighborsSearch(false);
+        if (searchedIsolatedNodes !== null) clearIsolatedNodesSearch(false);
+
+        searchedBridgeNodes = new Set(bridgeIds);
+        d3.select("#bridge-nodes-btn").classed("active", true);
+
+        let needsGraphUpdate = false;
+        bridgeIds.forEach(bridgeId => {
+            const bridgeNode = nodeByStringId.get(bridgeId);
+            if (bridgeNode && bridgeNode.circle !== "EGO" && !expandedCircles.has(bridgeNode.circle)) {
+                expandedCircles.add(bridgeNode.circle);
+                needsGraphUpdate = true;
+            }
+        });
+
+        if (needsGraphUpdate) {
+            updateGraph();
+        } else {
+            resetHighlight();
+            applyLabelVisibility(labelsLayer.selectAll("text"));
+        }
+    }
+
+    function clearBridgeNodesSearch(refresh = true) {
+        searchedBridgeNodes = null;
+        d3.select("#bridge-nodes-btn").classed("active", false);
+        if (refresh) {
+            resetHighlight();
+            applyLabelVisibility(labelsLayer.selectAll("text"));
+        }
+    }
+
+    d3.select("#bridge-nodes-btn").on("click", executeBridgeNodesSearch);
+
     d3.select(document).on("keydown", (event) => {
-        if (event.key === "Escape" && searchedIsolatedNodes !== null) {
-            clearIsolatedNodesSearch();
+        if (event.key === "Escape") {
+            if (searchedIsolatedNodes !== null) clearIsolatedNodesSearch();
+            if (searchedBridgeNodes !== null) clearBridgeNodesSearch();
         }
     });
 
@@ -1044,10 +1173,11 @@ d3.json("dataset/egoNetwork.json").then(data => {
             if (searchedCircleHubId !== null) clearCircleHubSearch();
             if (searchedCommonNodes !== null) clearCommonNeighborsSearch();
             if (searchedIsolatedNodes !== null) clearIsolatedNodesSearch();
+            if (searchedBridgeNodes !== null) clearBridgeNodesSearch();
         }
     });
 
-    // Eventi UI esistenti
+    // Eventi UI
     d3.select("#label-mode").on("change", () => {
         applyLabelVisibility(labelsLayer.selectAll("text"));
     });
@@ -1074,8 +1204,10 @@ d3.json("dataset/egoNetwork.json").then(data => {
         }
         function dragended(event, d) {
             if (!event.active) sim.alphaTarget(0);
-            d.fx = null;
-            d.fy = null;
+            if (d.circle !== "EGO") {
+                d.fx = null;
+                d.fy = null;
+            }
         }
         return d3.drag()
             .on("start", dragstarted)
