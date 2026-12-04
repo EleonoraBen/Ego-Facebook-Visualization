@@ -64,6 +64,11 @@ d3.json("dataset/egoNetwork.json").then(data => {
     let egoRawNode = null;
 
     rawNodes.forEach(n => {
+
+        if(n.circle !== "EGO"){
+            n.label = n.label ? n.label.replace(/^Utente\s+/i, "U") : 'U${n.id}';
+        }
+
         nodeById.set(n.id, n);
         nodeByStringId.set(String(n.id), n);
         adjacencyMap.set(String(n.id), new Set());
