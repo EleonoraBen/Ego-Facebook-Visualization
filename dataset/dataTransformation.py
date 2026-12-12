@@ -28,8 +28,7 @@ def transformationData():
                         nodes[friend_id] = {
                             "id": friend_id,
                             "label": f"Utente {friend_id}",
-                            "circle": circle_name,
-                            "weight": 1
+                            "circle": circle_name
                         }
     else:
         print(f"ATTENZIONE: file {ego_circles} non trovato")       
@@ -54,8 +53,7 @@ def transformationData():
                         nodes[node_id] = {
                             "id": node_id,
                             "label": f"Utente {node_id}",
-                            "circle": "Nessuna cerchia",
-                            "weight": 1
+                            "circle": "Nessuna cerchia"
                         }
     else:
         print(f"ATTENZIONE: file {ego_edges} non trovato")
@@ -66,8 +64,7 @@ def transformationData():
     nodes[EGO_NODE_ID] = {
         "id": EGO_NODE_ID,
         "label": "Utente Ego",
-        "circle": "EGO",
-        "weight": 5 # peso visivo maggiore
+        "circle": "EGO"
     }
 
     for node_id in list(nodes.keys()):
