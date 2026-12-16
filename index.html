@@ -8,7 +8,7 @@
     <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
-
+    <!--BARRA SUPERIORE DI CONTROLLO -->
     <header class="toolbar">
         <div class="title-group">
             <h1>Ego Network Analysis</h1>
@@ -29,7 +29,7 @@
                 <button id="zoom-reset" title="Ripristina vista">Reset</button>
             </div>
 
-            <!-- Controllo Details-on-demand: Hide/Show Labels -->
+            <!--Mostra Etichette -->
             <div class="control-item">
                 <label for="label-mode">Etichette:</label>
                 <select id="label-mode">
@@ -42,14 +42,14 @@
     </header>
 
     <main id="graph-container">
-        <!-- Pannello laterale sinistro: Task -->
+        <!-- PANNELLO DEI TASK -->
         <aside id="tasks-panel" class="side-panel tasks-panel">
-            <div id="tasks-toggle" class="panel-header" title="Clicca per aprire o chiudere il pannello Task">
+            <div id="tasks-toggle" class="panel-header" title="Clicca per aprire o chiudere il pannello Task"> <!--per comprimere/espandere il pannello-->
                 <span>Task</span>
                 <span id="tasks-arrow" class="panel-arrow">▾</span>
             </div>
             <div id="tasks-content" class="panel-content tasks-content">
-                <!-- Task 1: Locate node <ID> -->
+                <!-- Task 1 -->
                 <div class="task-block">
                     <label for="node-search" class="task-label">Ricerca nodo</label>
                     <div class="task-input-row">
@@ -58,7 +58,7 @@
                     </div>
                 </div>
 
-                <!-- Task 2: Verify direct link (idA, idB) -->
+                <!-- Task 2 -->
                 <div class="task-block">
                     <label for="edge-search" class="task-label">Verifica legame diretto</label>
                     <div class="task-input-row">
@@ -67,7 +67,7 @@
                     </div>
                 </div>
 
-                <!-- Task 4: Max-degree node inside circleID -->
+                <!-- Task 6 -->
                 <div class="task-block">
                     <label for="circle-hub-search" class="task-label">Nodo più connesso nella cerchia</label>
                     <div class="task-input-row">
@@ -76,7 +76,7 @@
                     </div>
                 </div>
 
-                <!-- Task 7: Common neighbors of (idA, idB) excluding EGO -->
+                <!-- Task 7 -->
                 <div class="task-block">
                     <label for="common-nodes-search" class="task-label">Nodi in comune</label>
                     <div class="task-input-row">
@@ -85,25 +85,17 @@
                     </div>
                 </div>
 
-                <!-- Task 8: Isolated nodes (degree = 1) -->
+                <!-- Task 8 -->
                 <div class="task-block">
                     <label for="isolated-nodes-btn" class="task-label">Trova utenti isolati</label>
                     <div class="task-input-row">
                         <button id="isolated-nodes-btn" class="task-action-btn" title="Evidenzia gli utenti con grado 1">Trova</button>
                     </div>
                 </div>
-
-                <!-- Task 9: Bridge nodes (inter-circle connections) -->
-                <div class="task-block">
-                    <label for="bridge-nodes-btn" class="task-label">Trova utenti bridge</label>
-                    <div class="task-input-row">
-                        <button id="bridge-nodes-btn" class="task-action-btn" title="Evidenzia gli utenti collegati a cerchie diverse dalla propria">Trova</button>
-                    </div>
-                </div>
             </div>
         </aside>
 
-        <!-- Legenda laterale destra a tendina -->
+        <!-- PANNELLO LEGENDA -->
         <aside id="legend-panel" class="side-panel legend-panel">
             <div id="legend-toggle" class="panel-header" title="Clicca per aprire o chiudere la legenda">
                 <span>Legenda Cerchie</span>
