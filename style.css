@@ -11,7 +11,7 @@ body {
     display: flex;
     flex-direction: column;
     height: 100vh;
-    overflow: hidden;
+    overflow: hidden; /* per impedire lo scorrimento della pagina */
 }
 
 .toolbar {
@@ -23,7 +23,7 @@ body {
     border-bottom: 1px solid #e2e8f0;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     z-index: 10;
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* per evitare sovrapposizioni quando restringiamo la finestra */
     gap: 10px;
 }
 
@@ -81,7 +81,7 @@ button:hover, select:hover {
     border-color: #94a3b8;
 }
 
-input[type="text"]:focus {
+input[type="text"]:focus { /* evidenzia la casella di testo quando viene selezionata per la scrittura */
     outline: none;
     border-color: #3b82f6;
     box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.18);
@@ -89,13 +89,13 @@ input[type="text"]:focus {
 
 #graph-container {
     position: relative;
-    flex: 1;
+    flex: 1; /* per occupare tutto lo spazio residuo nella finestra */
     width: 100%;
     height: 100%;
-    cursor: grab;
+    cursor: grab; 
 }
 
-#graph-container:active {
+#graph-container:active { /* visualizzazione del cursore per il panning */
     cursor: grabbing;
 }
 
@@ -280,11 +280,11 @@ input[type="text"]:focus {
 }
 
 .link-ego {
-    stroke: #000000;
+    stroke: #000000; /* colore collegamenti ego*/
 }
 
 .link-alter {
-    stroke: #94a3b8;
+    stroke: #94a3b8; /* colore collegamenti tra nodi */
 }
 
 /* Stili dei nodi */
